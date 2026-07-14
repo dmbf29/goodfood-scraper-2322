@@ -1,14 +1,22 @@
 require_relative 'scraper'
+require 'json'
 
 puts "What kind of recipes do you want to download?"
-ingredient = gets.chomp
+keyword = gets.chomp
 
 # get 5 recipe urls for that ingredient
+urls = fetch_recipe_urls(keyword)
 # build an array of hashes for each recipe
+recipes = urls.map do |url|
+  scrape_recipe_info(url)
+end
+p recipes
 # save those into a JSON file
 
-
-
+filepath = "#{keyword}.json"
+File.open(filepath, "wb") do |file|
+  file.write(JSON.generate(recipes))
+end
 
 
 
